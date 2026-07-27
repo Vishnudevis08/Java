@@ -18,7 +18,8 @@ public class Employee {
         Mail_id = in.nextLine();
         System.out.print("Mobile Number: ");
         Mobile_no = in.nextLong();
-        System.out.print("Basic Pay: ");
+        System.out.print("Designation: "+Designation);
+        System.out.print("\nBasic Pay: ");
         BP = in.nextInt();
     }
     public void calculateSalary() {  
@@ -130,3 +131,7 @@ public class Employee {
         emp.output();
     }
 }
+
+
+
+   
