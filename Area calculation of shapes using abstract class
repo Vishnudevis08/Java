@@ -1,0 +1,98 @@
+package Shape;
+
+import java.util.Scanner;
+
+
+abstract class Shape1 {
+    int a, b;
+
+    void input(int x, int y) {
+        a = x;
+        b = y;
+    }
+
+    abstract void printArea();
+}
+
+
+class Rectangle extends Shape1
+{
+   
+    void printArea() {
+        System.out.println("Area of Rectangle = " + (a * b));
+    }
+}
+
+
+class Triangle extends Shape1 {
+   
+    void printArea() {
+        double area = 0.5 * a * b;
+        System.out.println("Area of Triangle = " + area);
+    }
+}
+
+
+class Circle extends Shape1 {
+ 
+    void printArea() {
+        double area = 3.14 * a * a;
+        System.out.println("Area of Circle = " + area);
+    }
+}
+public class Shape {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        Shape1 s;
+
+        System.out.println("Choose Shape");
+        System.out.println("1. Rectangle");
+        System.out.println("2. Triangle");
+        System.out.println("3. Circle");
+        System.out.print("Enter your choice: ");
+
+        int choice = sc.nextInt();
+
+        switch (choice) {
+
+            case 1:
+                System.out.print("Length: ");
+                int l = sc.nextInt();
+
+                System.out.print("Breadth: ");
+                int b = sc.nextInt();
+                s = new Rectangle();
+                s.input(l, b);
+                s.printArea();
+                break;
+
+            case 2:
+                System.out.print("Base: ");
+                int br = sc.nextInt();
+
+                System.out.print("Height: ");
+                int h= sc.nextInt();
+
+                s = new Triangle();
+                s.input(br, h);
+                s.printArea();
+                break;
+
+            case 3:
+                System.out.print("Radius: ");
+                int radius = sc.nextInt();
+
+                s = new Circle();
+                s.input(radius, 0);
+                s.printArea();
+                break;
+
+            default:
+                System.out.println("Invalid Choice");
+        }
+
+        sc.close();
+    }
+}
