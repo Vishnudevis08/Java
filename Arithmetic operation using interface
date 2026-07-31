@@ -1,0 +1,42 @@
+package CalculateArea;
+import java.util.Scanner;
+interface Calculator
+{
+    void add(double a,double b);
+    void subtract(double a,double b);
+    void product(double a,double b);
+    void divide(double a,double b);
+class Arithmetic implements Calculator{
+
+    public void add(double a,double b){
+        System.out.println("Addition:"+(a+b));
+}
+    public void subtract(double a,double b){
+        System.out.println("Subtraction:"+(a-b));
+}
+    public void product(double a,double b){
+        System.out.println("Multiplication:"+(a*b));
+}
+    public void divide(double a,double b){
+        System.out.println("division:"+(a/b));
+}
+}
+public class CalculateArea
+{
+    public static void main(String[]args)
+    {
+        Scanner sc=new Scanner(System.in);
+        System.out.println("Enter number1");
+        int a=sc.nextInt();
+        System.out.println("Enter number 2");
+        int b=sc.nextInt();
+        Arithmetic s=new Arithmetic();
+        s.add(a,b);
+        s.subtract(a,b);
+        s.product(a,b);
+        s.divide(a,b);
+    }
+}
+}
+  
+
